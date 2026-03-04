@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Message for Jenny</title>
+    <style>
+        body {
+            background-color: #ffe4e1; /* สีชมพูอ่อน */
+            margin: 0;
+            font-family: 'Tahoma', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* หน้าที่ 1: ซองจดหมายและแมว */
+        .page { display: none; text-align: center; flex-direction: column; align-items: center; width: 100%; }
+        #page1 { display: flex; }
+
+        .cat-container { display: flex; gap: 10px; margin-bottom: 20px; font-size: 30px; }
+        
+        .envelope-wrapper { position: relative; cursor: pointer; }
+        .envelope {
+            position: relative; width: 280px; height: 180px;
+            background: #ffffff; border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .envelope::before {
+            content: ""; position: absolute; top: 0; left: 0; z-index: 4;
+            border-top: 100px solid #f8bbd0; border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            transform-origin: top; transition: transform 0.6s;
+        }
+        .envelope.open::before { transform: rotateX(180deg); z-index: 1; }
+
+        .letter {
+            position: absolute; bottom: 10px; left: 10px; width: 260px; height: 160px;
+            background: white; border-radius: 5px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; transition: 0.8s; opacity: 0; z-index: 2;
+        }
+        .envelope.open .letter { transform: translateY(-130px); opacity: 1; z-index: 5; }
+
+        /* ปุ่มและแอนิเมชั่น */
+        .btn-group { display: flex; gap: 10px; margin-top: 10px; position: relative; height: 50px; width: 200px; justify-content: center; }
+        button { padding: 8px 20px; border: none; border-radius: 20px; cursor: pointer; font-weight: bold; }
+        .btn-yes { background: #ff4d6d; color: white; }
+        .btn-no { background: #ccc; color: #666; position: absolute; }
+
+        /* หน้าที่ 2: พลุและคำถาม */
+        #page2 { background: #1a1a1a; color: white; }
+        .firework { position: absolute; width: 5px; height: 5px; background: orange; border-radius: 50%; }
+
+        /* หน้าที่ 3: ข้อความสุดท้าย */
+        #page3 { padding: 20px; box-sizing: border-box; }
+        .final-text {
+            background: white; padding: 30px; border-radius: 20px; color: #333;
+            max-width: 80%; line-height: 1.6; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 10; font-size: 18px;
+        }
+        .falling-heart { position: absolute; top: -50px; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <!-- หน้า 1 -->
+    <div id="page1" class="page">
+        <h2 style="color: #ff4d6d;">อยากรู้ไรไหมเจนนี่?</h2>
+        <div style="display: flex; align-items: center;">
+            <div class="cat-container">🐱🐱🐱🐱🐱🐱</div> <!-- แมวซ้าย 6 -->
+            <div class="envelope-wrapper" onclick="openEnv()">
+                <div class="envelope" id="env">
+                    <div class="letter">
+                        <p style="color: #333;">เลือกสิคะ</p>
+                        <div class="btn-group">
+                            <button class="btn-yes" onclick="startFirework(event)">อยาก</button>
+                            <button class="btn-no" id="noBtn" onmouseover="moveNo()" onclick="moveNo()">ไม่อยาก</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cat-container">🐱🐱🐱🐱🐱</div> <!-- แมวขวา 5 -->
+        </div>
+        <p style="color: #ff8fa3; margin-top: 20px;">กดเปิดซองจดหมายสิ</p>
+    </div>
+
+    <!-- หน้า 2 -->
+    <div id="page2" class="page">
+        <h1>พี่โยรักเจนไหม?</h1>
+        <div class="btn-group">
+            <button class="btn-yes" onclick="goLast()">ใช่</button>
+            <button class="btn-yes" onclick="goLast()">ใช่</button>
+        </div>
+    </div>
+
+    <!-- หน้า 3 -->
+    <div id="page3" class="page">
+        <div class="final-text">
+            ในวันที่พี่เจอเจนครั้งแรกพี่ก็คิดแค่ว่าเจนเป็นเด็กผีธรรมดา 
+            ที่ไหนได้พอรู้จักกันจริงๆเจนเป็นเด็กน่ารักมาก พี่รักเอ็งนะน้องรัก 
+            เลิกเศร้าได้แล้ว ผัวอีก13คนของเอ็งรออยู่ เหมือนที่พี่บอก 
+            ไม่ว่าไปไร้ค่ามาจากไหน อยู่กับพี่จากขี้เอ็งเป็นเพชรเสมอ <br><br>
+            <strong>รักเอ็งนะ 💙</strong>
+        </div>
+    </div>
+
+    <script>
+        // เปิดซอง
+        function openEnv() {
+            document.getElementById('env').classList.add('open');
+        }
+
+        // ปุ่มหนี
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * 200 - 100;
+            const y = Math.random() * 200 - 100;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // พลุและไปหน้า 2
+        function startFirework(e) {
+            e.stopPropagation();
+            // จำลองการระเบิด
+            document.body.style.background = "#000";
+            setTimeout(() => {
+                document.getElementById('page1').style.display = 'none';
+                document.getElementById('page2').style.display = 'flex';
+            }, 500);
+        }
+
+        // ไปหน้าสุดท้ายและหัวใจร่วง
+        function goLast() {
+            document.getElementById('page2').style.display = 'none';
+            document.getElementById('page3').style.display = 'flex';
+            document.body.style.background = "#ffe4e1";
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'falling-heart';
+                heart.innerHTML = "🤍";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.fontSize = Math.random() * 20 + 15 + "px";
+                heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+                document.getElementById('page3').appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 100);
+        }
+    </script>
+</body>
+</html>
